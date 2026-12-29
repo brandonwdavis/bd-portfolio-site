@@ -13,6 +13,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Brandon Davis — Product Manager</title>
+<meta name="description" content="Product manager in B2B Fintech who enjoys figuring out how software, people, and business processes fit together." />
+<link rel="canonical" href="https://www.brandonwdavis.com/" />
+<link rel="icon" type="image/png" href="assets/images/bwd.png" />
+
+<!-- Link previews -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.brandonwdavis.com/" />
+<meta property="og:title" content="Brandon Davis — Product Manager" />
+<meta property="og:description" content="Product manager in B2B Fintech who enjoys figuring out how software, people, and business processes fit together." />
+<meta property="og:image" content="https://www.brandonwdavis.com/assets/images/Headshot.jpg" />
+<meta property="og:image:width" content="666" />
+<meta property="og:image:height" content="500" />
+<meta property="og:image:alt" content="Headshot of Brandon Davis" />
+<meta name="twitter:card" content="summary" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -27,7 +42,6 @@
     --line-2: oklch(0.953 0.008 240);
     --accent: oklch(0.45 0.13 240);
     --accent-soft: oklch(0.95 0.03 240);
-    --accent-ink: oklch(0.32 0.12 240);
     --radius: 14px;
     --maxw: 760px;
     --sans: 'Inter', system-ui, -apple-system, Helvetica, Arial, sans-serif;
@@ -43,7 +57,6 @@
     --line-2: #1c2129;
     --accent: oklch(0.72 0.13 240);
     --accent-soft: oklch(0.28 0.08 240);
-    --accent-ink: oklch(0.82 0.12 240);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -70,23 +83,9 @@
     justify-content: flex-end;
     margin-bottom: 64px;
   }
-  .brand {
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--ink-3);
-    letter-spacing: 0.02em;
-  }
-  .brand .dot {
-    display: inline-block;
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    margin-right: 8px;
-    transform: translateY(-1px);
-    vertical-align: middle;
-  }
   .nav {
     display: flex;
+    align-items: center;
     gap: 22px;
   }
   .nav a {
@@ -102,6 +101,7 @@
     border-radius: 8px;
     width: 32px;
     height: 32px;
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -154,7 +154,21 @@
     color: var(--ink-3);
     letter-spacing: 0.01em;
   }
-  .hero .tag .sep { margin: 0 8px; opacity: 0.5; }
+  /* Each item leads with a dot; the clip hides it at the start of every line */
+  .hero .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -24px;
+    clip-path: inset(0 0 0 24px);
+  }
+  .hero .tag-list span { white-space: nowrap; }
+  .hero .tag-list span::before {
+    content: "·";
+    display: inline-block;
+    width: 24px;
+    text-align: center;
+    opacity: 0.5;
+  }
 
   /* Section */
   section { margin-top: 72px; }
@@ -212,7 +226,6 @@
     text-wrap: pretty;
   }
   .about p:last-child { margin-bottom: 0; }
-  .about strong { color: var(--ink); font-weight: 600; }
 
   /* Roles */
   .roles {
@@ -229,7 +242,7 @@
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 16px;
-    align-items: start;
+    align-items: center;
     cursor: pointer;
     background: none;
     border: 0;
@@ -280,12 +293,6 @@
     object-fit: contain;
     padding: 3px;
   }
-  .logo.logo-zoom img {
-    transform: scale(1.1);
-  }
-  a.logo.logo-zoom:hover img {
-    transform: scale(1.17);
-  }
   .logo.logo-light { background: #ffffff; }
   .logo.logo-light.logo-contain img { padding: 2px; }
   .logo.logo-zoomin img { transform: scale(1.22); }
@@ -309,10 +316,6 @@
     font-size: 15px;
     color: var(--ink-2);
     margin-top: 2px;
-  }
-  .role-company .at {
-    color: var(--ink-3);
-    margin: 0 6px;
   }
   .role-sub {
     margin-top: 8px;
@@ -338,7 +341,6 @@
     justify-content: center;
     flex-shrink: 0;
     transition: all 0.2s ease;
-    margin-top: 2px;
   }
   .role-head:hover .role-toggle {
     border-color: var(--accent);
@@ -422,41 +424,6 @@
     padding: 3px 8px;
     border-radius: 4px;
   }
-  .role-construction {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    padding-left: 22px;
-    border-left: 2px solid var(--accent-soft);
-  }
-  .role-construction .rc-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    background: var(--accent-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-  .role-construction .rc-tag {
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    background: var(--accent-soft);
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-  .role-construction p {
-    margin: 0;
-    font-size: 14.5px;
-    line-height: 1.6;
-    color: var(--ink-3);
-    font-style: italic;
-  }
 
   /* Education */
   .edu {
@@ -478,13 +445,6 @@
   .edu-row:last-child { border-bottom: 1px solid var(--line); }
   .edu-deg { font-size: 16px; font-weight: 600; margin: 0 0 3px; }
   .edu-school { font-size: 14.5px; color: var(--ink-2); }
-  .edu-date {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    align-self: center;
-    white-space: nowrap;
-  }
 
   /* Contact */
   .contact {
@@ -596,14 +556,20 @@
     .hero { grid-template-columns: 112px 1fr; gap: 20px; }
     .avatar { width: 112px; height: 112px; }
     .hero h1 { font-size: 26px; }
-    .nav { gap: 14px; }
+    .nav { gap: 10px; }
+    .nav a { font-size: 13px; }
+    .mode-toggle { margin-left: 0; }
     .contact { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 350px) {
+    .nav { flex-wrap: wrap; justify-content: flex-end; }
   }
 </style>
 </head>
 <body data-theme="light">
 
-<div class="page" data-screen-label="Personal site">
+<div class="page">
 
   <header class="top">
     <nav class="nav">
@@ -622,11 +588,11 @@
     <div class="avatar"><img src="assets/images/Headshot.jpg" alt="Brandon Davis" /></div>
     <div>
       <h1>Brandon Davis</h1>
-      <div class="tag">
-        Product Manager
-        <span class="sep">·</span>Fintech
-        <span class="sep">·</span>B2B SaaS
-        <span class="sep">·</span>Integrations
+      <div class="tag tag-list">
+        <span>Product Manager</span>
+        <span>Fintech</span>
+        <span>B2B SaaS</span>
+        <span>Integrations</span>
       </div>
       <div class="tag" style="margin-top:6px;">Charlotte, NC</div>
     </div>
@@ -667,7 +633,7 @@
         <span class="ov-stat">12<span class="plus">+</span> yrs</span>
         <p class="ov-note">
           9<span class="plus" style="color:var(--accent);">+</span> years on products and integrations across trading platforms, portfolio accounting systems, and client portals in the investment software space.
-          <span class="ov-sub">2<span class="plus" style="color:var(--accent);">+</span> years on platform product in accounts payable space.</span>
+          <span class="ov-sub">2<span class="plus" style="color:var(--accent);">+</span> years on platform product in the accounts payable space.</span>
         </p>
       </div>
       <div class="ov-card">
@@ -818,7 +784,7 @@
       bullets: [
         "Maintained above <strong>95% \u201CTop Box\u201D</strong> (rating of 9 or 10 out of 10) on all customer satisfaction surveys received.",
         "Led in-person Moxy data integration training for support teams in Jacksonville, Florida and Manila, Philippines.",
-        "Queried and analyzed data using SQL to troubleshoot client and system issues within the Moxy database"
+        "Queried and analyzed data using SQL to troubleshoot client and system issues within the Moxy database."
       ]
     },
     {
@@ -832,7 +798,7 @@
       summary: "Supported the Emerging Markets trading desk by confirming and allocating multi-million dollar fixed income and foreign exchange trades with major institutional counterparties, ensuring accurate settlement and post-trade processing.",
       tags: ["Emerging Markets", "Trade Operations", "Fixed Income"],
       bullets: [
-        "Confirmed and allocated multi-million dollar fixed income and foerign exchange trades executed by the Emerging Markets sales desk.",
+        "Confirmed and allocated multi-million dollar fixed income and foreign exchange trades executed by the Emerging Markets sales desk.",
         "Partnered daily with sales, trading, and middle-office teams to resolve trade discrepancies and ensure timely settlement."
       ]
     }
@@ -866,11 +832,6 @@
       <div class="role-body" id="role-body-${i}">
         <div class="role-body-inner">
           <div class="role-body-pad">
-            ${r.construction ? `
-            <div class="role-construction">
-              <p>Just getting started here, details coming soon.</p>
-            </div>
-            ` : `
             ${r.summary ? `<p class="role-summary">${r.summary}</p>` : ""}
             <ul class="bullets">
               ${r.bullets.map(b => `<li>${b}</li>`).join("")}
@@ -878,7 +839,6 @@
             <div class="role-tags">
               ${r.tags.map(t => `<span class="role-tag">${t}</span>`).join("")}
             </div>
-            `}
           </div>
         </div>
       </div>
@@ -914,7 +874,7 @@
   });
 
   // Smooth scroll for nav
-  document.querySelectorAll('.nav a, .brand').forEach(a => {
+  document.querySelectorAll('.nav a').forEach(a => {
     a.addEventListener('click', e => {
       const href = a.getAttribute('href');
       if (!href || !href.startsWith('#')) return;
