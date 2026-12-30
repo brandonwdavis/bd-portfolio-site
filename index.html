@@ -1043,6 +1043,15 @@
   const modeToggle = document.getElementById('mode-toggle');
   const savedTheme = localStorage.getItem('bd-theme');
   if (savedTheme) document.body.dataset.theme = savedTheme;
+
+  // The roadmap demo shares this setting. Pick up a change made there, in another tab or before pressing Back.
+  const syncTheme = () => {
+    const theme = localStorage.getItem('bd-theme');
+    if (theme) document.body.dataset.theme = theme;
+  };
+  window.addEventListener('storage', (e) => { if (e.key === 'bd-theme') syncTheme(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) syncTheme(); });
+
   modeToggle.addEventListener('click', () => {
     const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
     document.body.dataset.theme = next;
