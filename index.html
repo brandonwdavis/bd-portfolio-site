@@ -425,6 +425,99 @@
     border-radius: 4px;
   }
 
+  /* Projects */
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .project {
+    position: relative;
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  /* The thumbnail fills its side of the card without making the card taller */
+  .project-shot {
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--line);
+  }
+  .project-shot img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 28% 100%;
+    transform: scale(1.28); /* zooms past the toolbar to the lanes */
+    transform-origin: 40% 100%;
+  }
+  .project-body { padding: 16px 20px 18px; }
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .project-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  .project-link {
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  /* Stretches "Open the demo" over the whole card, so clicking anywhere opens it */
+  .project-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .project-link:focus-visible { outline: none; }
+  .project-link:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+  .project-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: 12px;
+  }
+  .project-code {
+    position: relative;
+    z-index: 1; /* stays clickable above the stretched link */
+    font-size: 13px;
+    color: var(--ink-2);
+  }
+  .project-code:hover { color: var(--accent); }
+  .project-text {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .project .role-tags { margin-top: 0; }
+
   /* Education */
   .edu {
     display: flex;
@@ -560,9 +653,12 @@
     .nav a { font-size: 13px; }
     .mode-toggle { margin-left: 0; }
     .contact { grid-template-columns: 1fr; }
+    .project { grid-template-columns: 1fr; }
+    .project-shot { height: 120px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .project-shot img { object-position: 0 55%; transform: none; }
   }
 
-  @media (max-width: 350px) {
+  @media (max-width: 480px) {
     .nav { flex-wrap: wrap; justify-content: flex-end; }
   }
 </style>
@@ -575,6 +671,7 @@
     <nav class="nav">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
       <a href="#education">Education &amp; Certifications</a>
       <a href="#contact">Contact</a>
       <button class="mode-toggle" id="mode-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -648,9 +745,38 @@
     <div class="roles" id="roles"></div>
   </section>
 
-  <section id="education">
+  <section id="projects">
     <div class="sec-head">
       <span class="num">03</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="projects">
+      <div class="project">
+        <div class="project-shot"><img src="assets/images/ProductRoadmap.jpg" width="1179" height="737" loading="lazy" alt="Product roadmap with epics, features, and milestones grouped by workstream" /></div>
+        <div class="project-body">
+          <div class="project-head">
+            <h3 class="project-title">Product Roadmap</h3>
+            <a class="project-link" id="project-roadmap" href="roadmap/" aria-label="Open the demo: Product Roadmap">Open the demo <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="project-text">Inspired by roadmap tools I've used, like Aha!, I built a lightweight roadmapping tool focused on seeing work by workstream.</p>
+          <p class="project-text">The demo uses sample data and any edits stay in your browser. Best viewed on a desktop.</p>
+          <div class="project-foot">
+            <div class="role-tags">
+              <span class="role-tag">Roadmapping</span>
+              <span class="role-tag">JavaScript</span>
+              <span class="role-tag">HTML</span>
+              <span class="role-tag">CSS</span>
+            </div>
+            <a class="project-code" id="project-roadmap-code" href="https://github.com/brandonwdavis/product-roadmap" target="_blank" rel="noopener" aria-label="View the Product Roadmap code on GitHub">View code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head">
+      <span class="num">04</span>
       <h2>Education &amp; Certifications</h2>
     </div>
     <div class="edu">
@@ -677,7 +803,7 @@
 
   <section id="contact">
     <div class="sec-head">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <h2>Contact</h2>
     </div>
     <div class="contact">
@@ -896,6 +1022,14 @@
   });
   document.querySelector('.contact a[href*="github"]').addEventListener('click', () => {
     gtag('event', 'click_github');
+  });
+
+  // Projects
+  document.getElementById('project-roadmap').addEventListener('click', () => {
+    gtag('event', 'open_project', { project: 'Product Roadmap' });
+  });
+  document.getElementById('project-roadmap-code').addEventListener('click', () => {
+    gtag('event', 'view_project_code', { project: 'Product Roadmap' });
   });
 
   // Education & certification links
