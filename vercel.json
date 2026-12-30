@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/roadmap/",
+      "destination": "https://product-roadmap-mu.vercel.app/"
+    },
+    {
+      "source": "/roadmap/:path*",
+      "destination": "https://product-roadmap-mu.vercel.app/:path*"
+    }
+  ]
+}
