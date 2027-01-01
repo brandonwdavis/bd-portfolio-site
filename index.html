@@ -1,14 +1,20 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNBXJ5EYTF"></script>
+<!-- Google Analytics: loads only on the live site, so local and preview visits aren't counted -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-SNBXJ5EYTF');
+  if (['www.brandonwdavis.com', 'brandonwdavis.com'].includes(location.hostname)) {
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-SNBXJ5EYTF';
+    document.head.appendChild(tag);
+
+    gtag('js', new Date());
+    gtag('config', 'G-SNBXJ5EYTF');
+  }
 </script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -975,11 +981,7 @@
     const toggleOpen = () => {
       const open = el.classList.toggle("open");
       btn.setAttribute("aria-expanded", String(open));
-      gtag('event', 'toggle_role', {
-        role_title: r.title,
-        company: r.company,
-        action: open ? 'open' : 'close'
-      });
+      if (open) gtag('event', 'role_opened', { role_title: r.title, company: r.company });
     };
     btn.addEventListener("click", (e) => {
       if (e.target.closest(".logo")) return;
@@ -988,7 +990,7 @@
 
     const logoLink = el.querySelector('.logo');
     logoLink.addEventListener('click', () => {
-      gtag('event', 'click_company_link', { company: r.company });
+      gtag('event', 'company_link_clicked', { company: r.company });
     });
     btn.addEventListener("keydown", (e) => {
       if (e.target.closest(".logo")) return;
@@ -1011,33 +1013,33 @@
     });
   });
 
-  // Resume download
+  // Resume link
   document.querySelector('.resume-btn').addEventListener('click', () => {
-    gtag('event', 'download_resume');
+    gtag('event', 'resume_clicked');
   });
 
   // Contact links
   document.querySelector('.contact a[href*="linkedin"]').addEventListener('click', () => {
-    gtag('event', 'click_linkedin');
+    gtag('event', 'linkedin_clicked');
   });
   document.querySelector('.contact a[href*="github"]').addEventListener('click', () => {
-    gtag('event', 'click_github');
+    gtag('event', 'github_clicked');
   });
 
   // Projects
   document.getElementById('project-roadmap').addEventListener('click', () => {
-    gtag('event', 'open_project', { project: 'Product Roadmap' });
+    gtag('event', 'project_opened', { project: 'Product Roadmap' });
   });
   document.getElementById('project-roadmap-code').addEventListener('click', () => {
-    gtag('event', 'view_project_code', { project: 'Product Roadmap' });
+    gtag('event', 'project_code_clicked', { project: 'Product Roadmap' });
   });
 
   // Education & certification links
   document.querySelector('a[href*="fsu.edu"]').addEventListener('click', () => {
-    gtag('event', 'click_education_link', { name: 'Florida State University' });
+    gtag('event', 'education_link_clicked', { name: 'Florida State University' });
   });
   document.querySelector('a[href*="scrumalliance"]').addEventListener('click', () => {
-    gtag('event', 'click_education_link', { name: 'Scrum Alliance - CSPO' });
+    gtag('event', 'education_link_clicked', { name: 'Scrum Alliance - CSPO' });
   });
 
   const modeToggle = document.getElementById('mode-toggle');
@@ -1056,7 +1058,7 @@
     const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
     document.body.dataset.theme = next;
     localStorage.setItem('bd-theme', next);
-    gtag('event', 'toggle_theme', { theme: next });
+    gtag('event', 'theme_switched', { theme: next });
   });
 </script>
 
